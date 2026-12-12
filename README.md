@@ -96,6 +96,8 @@ streamlit run app/streamlit_app.py
 
 *(Windows PowerShell note: if host `ExecutionPolicy` blocks `Activate.ps1`, invoke `.\.venv\Scripts\python.exe -m pytest` and `.\.venv\Scripts\streamlit.exe run app/streamlit_app.py` directly without altering system policy.)*
 
+> **Pytest Scope Note:** Two conditional tests (`test_real_clinical_csv_if_present` in `tests/test_config_and_clinical.py` and `test_real_reliability_results_replay_parity_if_present` in `tests/test_ui_imports.py`) require the raw `FoG-STAR` clinical dataset (`data/raw/FoG-STAR/clinical_data.csv`) and heavy `window_predictions.csv` artifacts. When those excluded files are unavailable on disk, both tests return early—therefore, `50` passing tests on a fresh clone does **not** mean those two real-file tests exercised the missing data.
+
 ### Unlock Full Episode Replay & Raw Signal Views (Required for Raw Dataset Verification & Full Reproduction)
 Because the raw **FoG-STAR** dataset (`114.09 MB`, CC BY 4.0) is intentionally excluded from Git, place it manually or via the Zenodo downloader into `data/raw/FoG-STAR/`:
 1. **Extract Release Prediction Archive (optional if reproducing from scratch):** Download `fog-trust-v1.0-results-runs.zip` (and `SHA256SUMS.txt`) from the GitHub Release page for `https://github.com/Tannumanu/fog-trust-research` and extract into the repository root so `results/runs/*/window_predictions.csv` (`19` files, `169.25 MB` uncompressed) is populated.
