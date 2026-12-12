@@ -1,17 +1,17 @@
 # FoG-Trust — Live Workbench Demonstration Guide (60–90 Seconds)
 
-**Purpose:** Step-by-step walkthrough for live workbench demonstrations and short screen recordings against the frozen `v1.0` experimental baseline (`commit 540e5a4` core / `8485b5b` packaging).
+**Purpose:** Step-by-step walkthrough for demonstrating the 7-page local Streamlit workbench (`v1.0.0`) over the `FoG-STAR` recordings and frozen experimental outputs. *(Requires extracting `fog-trust-v1.0-results-runs.zip` and downloading `data/raw/FoG-STAR/` via `python scripts/download_fog_star.py` for full Episode Replay and raw waveform inspection.)*
 
 ---
 
 ## 1. Launch Command (Windows PowerShell)
 
 ```powershell
-# Run from the repository root:
+# Run from the repository root (after activating .venv or calling it directly):
 .\.venv\Scripts\streamlit.exe run app/streamlit_app.py
 ```
 
-Open `http://localhost:8501` in Microsoft Edge / Chrome (full-screen 16:9 recommended).
+Open `http://localhost:8501` in Microsoft Edge or Chrome (full-screen 16:9 recommended).
 
 ---
 
@@ -20,9 +20,9 @@ Open `http://localhost:8501` in Microsoft Edge / Chrome (full-screen 16:9 recomm
 ### Step 1 — Overview & Problem Statement (`0:00 – 0:15`)
 - **Navigate to:** `Overview` (`app/streamlit_app.py`, initial page).
 - **Show:**
-  - Top medical disclaimer (`Research prototype only — not a medical device...`).
+  - Top research-prototype disclaimer (`not a medical device...`).
   - Sidebar confirming `FoG-STAR loaded locally` and `Saved LOSO runs: 19`.
-  - Audited dataset KPIs (`22` participants, `106` trials, `101` annotated episodes, `19.55%` FoG samples) and audit findings (`seconds` timestamps @ `60.0 Hz`, `177` contiguous macro `NaN` outages `10.52–77.62 s`, `ankleL–back` coupling $\phi = 0.480$).
+  - Audited dataset KPIs (`22` participants, `106` trials, `101` annotated episodes, `19.55%` FoG samples) and audit highlights (`seconds` timestamps @ `60.0 Hz`, `177` contiguous macro `NaN` outages `10.52–77.62 s`, `ankleL–back` coupling $\phi = 0.480$).
 
 ### Step 2 — Sensor Quality & BLE Dropout Physics (`0:15 – 0:30`)
 - **Navigate to:** `Sensor Quality` (`app/pages/2_Sensor_Quality.py`).
@@ -31,7 +31,7 @@ Open `http://localhost:8501` in Microsoft Edge / Chrome (full-screen 16:9 recomm
 
 ### Step 3 — Controlled Failure Simulation & Model Parity (`0:30 – 0:45`)
 - **Navigate to:** `Missing Data Lab` (`app/pages/4_Missing_Data_Lab.py`), switch `Simulation Method` between `Method B: Markov Burst` and `Method A: Empirical Dropout Replay` to show bounded interpolation (`<= 100 ms`, orange circles) vs. preserved long dropouts (`NaN`). *(Do not trigger a multi-minute LOSO retrain during a short live demo.)*
-- Briefly open `Model Lab` (`app/pages/3_Model_Lab.py`) to confirm unified `configs/default.yaml` parity (`random_forest`, `hist_gb`, `logistic_regression`, `dummy`, and `hierarchical_4_imu_tiers` with `minimum_usable_channels=6`).
+- Briefly open `Model Lab` (`app/pages/3_Model_Lab.py`) to inspect the `configs/default.yaml` controls (`random_forest`, `hist_gb`, `logistic_regression`, `dummy`, and `hierarchical_4_imu_tiers` with `minimum_usable_channels=6`).
 
 ### Step 4 — Reliability, Risk–Coverage & 3-Track Episode Replay (`0:45 – 1:15`)
 - **Navigate to:** `Reliability Results` (`app/pages/5_Reliability_Results.py`).
@@ -41,4 +41,4 @@ Open `http://localhost:8501` in Microsoft Edge / Chrome (full-screen 16:9 recomm
 
 ### Step 5 — Reproducible Bundle Export (`1:15 – 1:30`)
 - **Navigate to:** `Report Export` (`app/pages/6_Report_Export.py`).
-- **Show:** Self-contained HTML Evaluation Report preview (`metrics_summary.csv`, `fold_metrics.csv`, `fold_thresholds.csv`, `gt_event_attribution.csv`, `window_predictions.csv`, `run_metadata.json`, `data_audit.json`), then close with [supervisor_one_pager.pdf](pdf/supervisor_one_pager.pdf).
+- **Show:** Self-contained HTML Evaluation Report preview (`metrics_summary.csv`, `fold_metrics.csv`, `fold_thresholds.csv`, `gt_event_attribution.csv`, `window_predictions.csv`, `run_metadata.json`, `data_audit.json`), then close with [research_summary.pdf](pdf/research_summary.pdf).

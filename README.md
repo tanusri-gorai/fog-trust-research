@@ -112,7 +112,7 @@ Because the raw **FoG-STAR** dataset (`114.09 MB`, CC BY 4.0) is intentionally e
 
 ## Full Experimental Reproduction (From Scratch)
 
-Once `data/raw/FoG-STAR/` is downloaded, regenerate every audit table, all `19` post-audit LOSO runs (`54` strategy rows), sensitivity sweeps, and verified reports:
+Once `data/raw/FoG-STAR/` is downloaded, regenerate every audit table, all `19` LOSO runs (`54` strategy rows), sensitivity sweeps, and verified reports:
 
 ```powershell
 # Step 1: Mandatory dataset & BLE missingness audit (writes results/data_audit.json & docs/data_audit_report.md)
@@ -127,7 +127,7 @@ python scripts/run_stage2_experiments.py
 # Step 4: EXP-R3 labeling/persistence sensitivity, activity FP anatomy, & exploratory clinical correlations
 python scripts/run_sensitivity_r3.py
 
-# Step 5: Verify frozen v1.0 narrative consistency & regenerate report + 1-page supervisor summary
+# Step 5: Verify frozen v1.0 narrative consistency & regenerate report + 1-page research summary
 python scripts/generate_research_summary.py
 ```
 
@@ -145,19 +145,17 @@ python scripts/generate_research_summary.py
 |---|---|
 | ![Live Overview UI](docs/screenshots/ui_overview.png) | ![Live Episode Replay UI](docs/screenshots/ui_episode_replay.png) |
 
-- **Standalone PDFs:** [1-Page Supervisor Research Summary (PDF)](docs/pdf/supervisor_one_pager.pdf) · [Full Post-Audit Research Report (PDF)](docs/pdf/research_report_v1.pdf)
-- **Additional Figures & Demo Guide:** [BLE Failure Anatomy (`Fig 3`)](docs/figures/fig3_ble_failure_anatomy.png) · [Outage Rescue & Latency (`Fig 4`)](docs/figures/fig4_outage_rescue_and_efficiency.png) · [Report Export UI](docs/screenshots/ui_report_export.png) · [60–90s Live Demo Script](docs/DEMO_GUIDE.md)
+- **Standalone PDFs:** [1-Page Research Summary (PDF)](docs/pdf/research_summary.pdf) · [Full Research Report (PDF)](docs/pdf/research_report.pdf)
+- **Additional Figures & Demo Guide:** [BLE Failure Anatomy (`Fig 3`)](docs/figures/fig3_ble_failure_anatomy.png) · [Outage Rescue & Latency (`Fig 4`)](docs/figures/fig4_outage_rescue_and_efficiency.png) · [Report Export UI](docs/screenshots/ui_report_export.png) · [Live Demo Guide](docs/demo_guide.md)
 
 ---
 
 ## Verification & Research Documentation
 
-- **Research Evidence & Literature Verification:** [CLAIM_EVIDENCE_LEDGER.md](docs/CLAIM_EVIDENCE_LEDGER.md) · [LITERATURE_REVIEW_MATRIX.md](docs/LITERATURE_REVIEW_MATRIX.md) · [THREATS_TO_VALIDITY.md](docs/THREATS_TO_VALIDITY.md) · [EXPERIMENT_REGISTRY.md](docs/EXPERIMENT_REGISTRY.md)
-- **Research Findings Draft:** [research_report_draft.md](docs/research_report_draft.md)
-- **1-Page Research Summary:** [supervisor_one_pager.md](docs/supervisor_one_pager.md)
-- **Data Audit & Limitations:** [data_audit_report.md](docs/data_audit_report.md) · [limitations.md](docs/limitations.md)
-- **UI Acceptance Plan & Packaging Audit:** [FINAL_UI_ACCEPTANCE_TEST_PLAN.md](docs/FINAL_UI_ACCEPTANCE_TEST_PLAN.md)
-- **Release Freeze & Provenance:** [CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff) · [Release Notes (v1.0.0)](docs/RELEASE_NOTES_v1.0.0.md)
+- **Documentation Navigation Index:** [docs/README.md](docs/README.md)
+- **Core Scientific Documents:** [Research Report](docs/research_report.md) · [One-Page Summary](docs/research_summary.md) · [Dataset Card](docs/dataset_card.md) · [Data Audit Report](docs/data_audit_report.md) · [Methodology](docs/methodology.md) · [Related Work](docs/related_work.md) · [Limitations](docs/limitations.md) · [Demo Guide](docs/demo_guide.md)
+- **Supporting Technical Records:** [Experiment Registry](docs/supporting/experiment_registry.md) · [Evidence Traceability](docs/supporting/evidence_traceability.md) · [Architecture](docs/supporting/architecture.md) · [Workbench & Artifact Guide](docs/supporting/workbench_and_artifact_guide.md)
+- **Release Freeze & Provenance:** [CHANGELOG.md](CHANGELOG.md) · [CITATION.cff](CITATION.cff) · [Release Notes (v1.0.0)](docs/supporting/release_notes_v1.0.0.md)
 
 ---
 

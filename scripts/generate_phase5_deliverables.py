@@ -623,8 +623,8 @@ def build_pdfs(edge_exe: str) -> dict[str, int]:
     pdf_dir.mkdir(parents=True, exist_ok=True)
     counts: dict[str, int] = {}
 
-    # 1. Supervisor 1-page PDF (Letter Portrait, strict 1 page)
-    sup_md = Path("docs/supervisor_one_pager.md").read_text(encoding="utf-8")
+    # 1. One-Page Research Summary PDF (Letter Portrait, strict 1 page)
+    sup_md = Path("docs/research_summary.md").read_text(encoding="utf-8")
     sup_body = _markdown_to_html_body(sup_md)
     sup_css = """
         @page { size: letter portrait; margin: 0.52in; }
@@ -638,15 +638,15 @@ def build_pdfs(edge_exe: str) -> dict[str, int]:
         p { margin: 7pt 0 0 0; font-size: 8.6pt; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 5pt; }
         .math { font-style: italic; }
     """
-    sup_pdf = pdf_dir / "supervisor_one_pager.pdf"
+    sup_pdf = pdf_dir / "research_summary.pdf"
     with tempfile.TemporaryDirectory() as tmpdir:
-        html_p = Path(tmpdir) / "supervisor_one_pager.html"
+        html_p = Path(tmpdir) / "research_summary.html"
         html_p.write_text(f"<!doctype html><html><head><meta charset='utf-8'><style>{sup_css}</style></head><body>{sup_body}</body></html>", encoding="utf-8")
         subprocess.run([edge_exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={sup_pdf.resolve()}", html_p.as_uri()], check=True)
-    counts["supervisor_one_pager.pdf"] = len(re.findall(rb"/Type\s*/Page\b", sup_pdf.read_bytes()))
+    counts["research_summary.pdf"] = len(re.findall(rb"/Type\s*/Page\b", sup_pdf.read_bytes()))
 
     # 2. Full Research Report PDF (Landscape Letter so 17-column benchmark tables render unclipped alongside Figs 1-4)
-    rep_md = Path("docs/research_report_draft.md").read_text(encoding="utf-8")
+    rep_md = Path("docs/research_report.md").read_text(encoding="utf-8")
     figs_abs = {p.name: p.resolve().as_uri() for p in sorted(Path("docs/figures").glob("*.png"))}
     fig_inserts = {
         "1. Table 1": (
@@ -691,12 +691,12 @@ def build_pdfs(edge_exe: str) -> dict[str, int]:
         figcaption { font-size: 8pt; color: #475569; margin-top: 3pt; text-align: left; }
         .math { font-style: italic; }
     """
-    rep_pdf = pdf_dir / "research_report_v1.pdf"
+    rep_pdf = pdf_dir / "research_report.pdf"
     with tempfile.TemporaryDirectory() as tmpdir:
-        html_p = Path(tmpdir) / "research_report_v1.html"
+        html_p = Path(tmpdir) / "research_report.html"
         html_p.write_text(f"<!doctype html><html><head><meta charset='utf-8'><style>{rep_css}</style></head><body>{rep_body}</body></html>", encoding="utf-8")
         subprocess.run([edge_exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={rep_pdf.resolve()}", html_p.as_uri()], check=True)
-    counts["research_report_v1.pdf"] = len(re.findall(rb"/Type\s*/Page\b", rep_pdf.read_bytes()))
+    counts["research_report.pdf"] = len(re.findall(rb"/Type\s*/Page\b", rep_pdf.read_bytes()))
     return counts
 
 
@@ -720,8 +720,8 @@ def main() -> None:
     for pname, pages in pdf_counts.items():
         p = Path("docs/pdf") / pname
         print(f"[OK] Saved {p} ({p.stat().st_size / 1024:.1f} KB, pages={pages})")
-    if pdf_counts.get("supervisor_one_pager.pdf") != 1:
-        raise RuntimeError(f"Expected 1 page for supervisor_one_pager.pdf, got {pdf_counts}")
+    if pdf_counts.get("research_summary.pdf") != 1:
+        raise RuntimeError(f"Expected 1 page for research_summary.pdf, got {pdf_counts}")
 
 
 if __name__ == "__main__":
