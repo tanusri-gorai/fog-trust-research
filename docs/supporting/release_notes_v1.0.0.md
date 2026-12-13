@@ -30,7 +30,7 @@ Because `window_predictions.csv` spans `169.25 MB` across the `19` LOSO runs (`9
 ## Quick Verification After Cloning & Extracting
 
 ```powershell
-git clone https://github.com/Tannumanu/fog-trust-research.git
+git clone https://github.com/tanusri-gorai/fog-trust-research.git
 Set-Location fog-trust-research
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1

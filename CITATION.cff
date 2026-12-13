@@ -6,7 +6,7 @@ authors:
   - name: "Tanusri Gorai"
 version: 1.0.0
 date-released: 2026-12-10
-repository-code: "https://github.com/Tannumanu/fog-trust-research"
+repository-code: "https://github.com/tanusri-gorai/fog-trust-research"
 license: MIT
 keywords:
   - freezing-of-gait

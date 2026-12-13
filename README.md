@@ -73,7 +73,7 @@ Window Quality Scorer             Interpretable Feature Extractor
 
 ```powershell
 # 1. Clone repository & enter workspace
-git clone https://github.com/Tannumanu/fog-trust-research.git
+git clone https://github.com/tanusri-gorai/fog-trust-research.git
 Set-Location fog-trust-research
 
 # 2. Create virtual environment, install dependencies & editable package
@@ -100,7 +100,7 @@ streamlit run app/streamlit_app.py
 
 ### Unlock Full Episode Replay & Raw Signal Views (Required for Raw Dataset Verification & Full Reproduction)
 Because the raw **FoG-STAR** dataset (`114.09 MB`, CC BY 4.0) is intentionally excluded from Git, place it manually or via the Zenodo downloader into `data/raw/FoG-STAR/`:
-1. **Extract Release Prediction Archive (optional if reproducing from scratch):** Download `fog-trust-v1.0-results-runs.zip` (and `SHA256SUMS.txt`) from the GitHub Release page for `https://github.com/Tannumanu/fog-trust-research` and extract into the repository root so `results/runs/*/window_predictions.csv` (`19` files, `169.25 MB` uncompressed) is populated.
+1. **Extract Release Prediction Archive (optional if reproducing from scratch):** Download `fog-trust-v1.0-results-runs.zip` (and `SHA256SUMS.txt`) from the GitHub Release page for `https://github.com/tanusri-gorai/fog-trust-research` and extract into the repository root so `results/runs/*/window_predictions.csv` (`19` files, `169.25 MB` uncompressed) is populated.
 2. **Download Official FoG-STAR CSVs (`114.09 MB`, MD5-verified from Zenodo `17838806` -> `data/raw/FoG-STAR/`):**
    ```powershell
    python scripts/download_fog_star.py
